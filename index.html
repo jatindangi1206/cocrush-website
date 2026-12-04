@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sendit — Nobody knows until you both know.</title>
-<meta name="description" content="Add the number or Instagram of someone you've been sitting on. They are never told. If they add you too, it's mutual. 18+.">
+<meta name="description" content="No swiping, no strangers. Add the number or Instagram of someone you already noticed. They are never told. If they add you too, you both find out. 18+.">
 <meta property="og:title" content="sendit — Nobody knows until you both know.">
-<meta property="og:description" content="Mutual disclosure, not a dating app. They are never told unless they add you too.">
+<meta property="og:description" content="Not another dating app. For the person you already noticed. They are never told unless they add you too.">
 <meta name="theme-color" content="#FBF9F5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,11 @@
   .art svg { max-width: 100%; height: auto; animation: sdPop .7s ease-out both; }
   @keyframes sdPop { 0% { transform: scale(.88) rotate(-4deg); opacity: 0 } 60% { transform: scale(1.03) rotate(1deg) } 100% { transform: scale(1) rotate(0); opacity: 1 } }
 
+  .why .wrap { padding-block: 62px 58px; }
+  .section-head .why-marker { font-size: 28px; font-weight: 600; color: var(--green); transform: rotate(-2deg); max-width: none; }
+  .reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
+  .reasons b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.4px; }
+  .reasons p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--body); }
   .demo { background: #EFEBE3; }
   .demo .wrap { padding-block: 62px; }
   .frame { aspect-ratio: 16 / 9; border: var(--line); border-radius: 22px; overflow: hidden; background: #EFEBE3; }
@@ -58,6 +63,7 @@
   .step { border: var(--line); border-radius: 22px; background: #fff; padding: 30px 30px 34px; }
   .step .n { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 1.2px; color: var(--muted); }
   .step .pic { height: 150px; display: flex; align-items: center; justify-content: center; margin: 16px 0 6px; }
+  .step svg { max-width: 100%; height: auto; }
   .step h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.7px; }
   .step p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
 
@@ -85,7 +91,9 @@
     nav { gap: 18px; }
     .hero .wrap { grid-template-columns: 1fr; padding-block: 44px 40px; }
     .lede { font-size: 18px; }
-    .steps { grid-template-columns: 1fr; }
+    .steps, .reasons { grid-template-columns: 1fr; }
+    .reasons { gap: 28px; }
+    .why .wrap { padding-block: 44px; }
     .promise .wrap { grid-template-columns: 1fr; gap: 28px; }
     .demo .wrap, .how .wrap, .closer .wrap { padding-block: 44px; }
     .frame { border-radius: 16px; }
@@ -99,6 +107,7 @@
   <div class="wrap">
     <a class="logo" href="#top" aria-label="sendit home">sendit<i></i></a>
     <nav>
+      <a class="hide-sm" href="#why">Why</a>
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#privacy">Privacy</a>
       <span class="age">18+</span>
@@ -111,14 +120,14 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">MUTUAL DISCLOSURE · NOT A DATING APP</p>
+        <p class="eyebrow">NO SWIPING · NO STRANGERS · NOT A DATING APP</p>
         <h1>Nobody knows<br>until you<br>both know.</h1>
-        <p class="lede">You type their number and a private label only you can see. They are never told. If they type your number too, both phones reveal it in the same second. If they don't, nothing ever happens.</p>
+        <p class="lede">For the person you already noticed — the one from the library that day, or your friend's friend you never added because it might be weird. Type their number or Instagram. They are never told. If they type yours too, you both find out. If they don't, nothing ever happens.</p>
         <div class="hero-actions">
           <a class="cta" data-app-store href="#get">Get sendit
             <svg width="19" height="13" viewBox="0 0 19 13" aria-hidden="true"><path d="M1 6.5h16M12 1.5l5 5-5 5" fill="none" stroke="#FBF9F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <p class="marker">no feed, no swiping,<br>no one-sided reveals</p>
+          <p class="marker">no feed, no swiping,<br>no strangers</p>
         </div>
         <p class="fine">Adding someone sends them nothing — no alert, no badge, no hint. We match on keyed fingerprints, not the numbers themselves, and store no photos, no profiles, no interests.</p>
       </div>
@@ -140,6 +149,20 @@
           <path d="M120 342 c26 14 74 20 112 8" fill="none" stroke="#1A1A18" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
           <path d="M330 350 c26 12 70 14 104 2" fill="none" stroke="#1A1A18" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
         </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Dating apps don't fail by accident.</h2>
+        <p class="marker why-marker">you've felt this</p>
+      </div>
+      <div class="reasons">
+        <div><b>Endless strangers.</b><p>You swipe through people you share nothing with, and anyone can make a profile. It's hard to trust someone you know nothing about — so most matches never turn into a meeting.</p></div>
+        <div><b>Built to keep you swiping.</b><p>They promise an algorithm that finds your person. But an app that earns from subscriptions and "see who liked you" makes more when you stay on it, not when you leave it with someone.</p></div>
+        <div><b>We don't decide who you meet.</b><p>No feed, no algorithm, no profiles to browse. You already know who you're thinking about. sendit just gives you a quiet way to find out if it's mutual.</p></div>
       </div>
     </div>
   </section>
@@ -170,7 +193,7 @@
             </svg>
           </div>
           <h3>Type their number</h3>
-          <p>Or their Instagram handle. Plus a private label so you remember who it is. The label is yours — they never see it unless you both match and you choose to show it.</p>
+          <p>Or their Instagram handle — someone you've actually met, or keep seeing. Add a private label so you remember who it is. They never see it unless you both match and you choose to show it.</p>
         </div>
         <div class="step">
           <p class="n">STEP TWO</p>
@@ -202,7 +225,7 @@
             </svg>
           </div>
           <h3>Or it's mutual</h3>
-          <p>They typed your number independently. Both phones reveal it at the same second, so neither of you went first.</p>
+          <p>They added you too, on their own. You both find out together, so neither of you went first and nobody risked anything.</p>
         </div>
       </div>
     </div>
@@ -227,7 +250,7 @@
 
   <section class="closer" id="get">
     <div class="wrap">
-      <h2>Someone you've been sitting on? Add them quietly.</h2>
+      <h2>You already know who it is. Add them quietly.</h2>
       <a class="cta" data-app-store href="#get">Get sendit on the App Store
         <svg width="19" height="13" viewBox="0 0 19 13" aria-hidden="true"><path d="M1 6.5h16M12 1.5l5 5-5 5" fill="none" stroke="#FBF9F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
