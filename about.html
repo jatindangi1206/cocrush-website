@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who we are — sendit</title>
+<meta name="description" content="We built sendit to get you off your phone, not keep you on it.">
+<meta name="theme-color" content="#FBF9F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  .s-why { height: 520vh; background: var(--ground); }
+  .s-why .stage { background: var(--ground); }
+  .say { position: relative; width: min(1100px, 100%); padding: 0 var(--pad); min-height: 60vh; }
+  .say p { position: absolute; inset: 50% var(--pad) auto; transform: translateY(calc(-50% + (1 - var(--v)) * 24px)); opacity: var(--v); margin: 0;
+           font-size: clamp(34px, 5.4vw, 76px); line-height: 1.04; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+  .say .quiet { color: var(--muted); }
+  .say .k { color: var(--green); }
+  .say .t1 { --v: clamp(0, min(var(--p) / .05, (.21 - var(--p)) / .04), 1); }
+  .say .t2 { --v: clamp(0, min((var(--p) - .2) / .04, (.41 - var(--p)) / .04), 1); }
+  .say .t3 { --v: clamp(0, min((var(--p) - .4) / .04, (.61 - var(--p)) / .04), 1); }
+  .say .t4 { --v: clamp(0, min((var(--p) - .6) / .04, (.81 - var(--p)) / .04), 1); }
+  .say .t5 { --v: clamp(0, (var(--p) - .8) / .04, 1); }
+  .count { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+  .count i { width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--ink); }
+  .count i:nth-child(1) { background: rgba(26,26,24, clamp(0, var(--p) * 99, 1)); }
+  .count i:nth-child(2) { background: rgba(26,26,24, clamp(0, (var(--p) - .2) * 99, 1)); }
+  .count i:nth-child(3) { background: rgba(26,26,24, clamp(0, (var(--p) - .4) * 99, 1)); }
+  .count i:nth-child(4) { background: rgba(26,26,24, clamp(0, (var(--p) - .6) * 99, 1)); }
+  .count i:nth-child(5) { background: rgba(26,26,24, clamp(0, (var(--p) - .8) * 99, 1)); }
+
+  .believe { padding: clamp(80px, 11vw, 140px) var(--pad); }
+  .believe .inner { max-width: 1180px; margin: 0 auto; }
+  .believe h2 { margin: 0 0 44px; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -.04em; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .card { border: 2.5px solid var(--ink); border-radius: 22px; background: #fff; padding: 28px; }
+  .card .n { margin: 0 0 16px; font-family: Caveat, cursive; font-size: 30px; font-weight: 700; color: var(--green); line-height: 1; }
+  .card h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.6px; }
+  .card p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--body); }
+
+  .s-work { height: 150vh; }
+  .s-work .stage { background: var(--paper); }
+  .work { --a: clamp(0, (var(--p) + .6) / .6, 1); width: min(1180px, 100%); padding: 80px var(--pad) 40px; text-align: center; }
+  .work h2 { margin: 0; font-size: clamp(64px, 12vw, 180px); line-height: .9; font-weight: 800; letter-spacing: -.06em;
+             transform: scale(calc(.82 + var(--a) * .18)); opacity: var(--a); }
+  .work-body { --a: clamp(0, (var(--p) + .25) / .3, 1); opacity: var(--a); transform: translateY(calc((1 - var(--a)) * 26px)); }
+  .work-body p { margin: 26px auto 0; max-width: 40ch; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.55; color: var(--body); }
+  .roles { margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .roles span { border: 2.5px solid var(--ink); border-radius: 999px; padding: 8px 15px; font-size: 14.5px; font-weight: 700; background: #fff; }
+  .write { display: inline-flex; align-items: center; gap: 11px; margin-top: 34px; text-decoration: none; background: var(--ink); color: var(--paper) !important;
+           border-radius: 999px; padding: 17px 30px; font-size: 16.5px; font-weight: 700; }
+  .write:hover { background: #000; }
+  .work-body .small { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .say { min-height: 0; padding-block: 90px; }
+    .say p { position: relative; inset: auto; transform: none; --v: 1 !important; margin: 0 0 40px; }
+    .count { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="sendit home">sendit<i></i></a>
+  <nav>
+    <a class="wide here" href="about.html">Who we are</a>
+    <a class="wide" href="contact.html">Contact</a>
+    <a class="get" data-app-store href="index.html#top">Get the app</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="s-hero" data-scene>
+    <div class="stage">
+      <h1 class="not">NO MORE<br>ENDLESS<br>SWIPING.</h1>
+      <div class="reveal fade">
+        <p class="big" style="font-size:clamp(46px,7.4vw,112px);display:block;line-height:.98">Get off your phone.<br>Go find them.</p>
+        <p>We built sendit to get you out of the app, not keep you in it.</p>
+      </div>
+      <span class="hint">SCROLL</span>
+    </div>
+  </section>
+
+  <section class="s-why" data-scene>
+    <div class="stage">
+      <div class="say">
+        <p class="t1">Somewhere along the way, meeting someone turned into <span class="k">a feed.</span></p>
+        <p class="t2">Swipe. Strangers. Profiles anyone can make. <span class="quiet">Matches that never turn into a hello.</span></p>
+        <p class="t3">The longer you scroll, the more they earn. <span class="quiet">So they keep you scrolling.</span></p>
+        <p class="t4">Meanwhile, the person you actually wanted to talk to was <span class="k">across the library.</span></p>
+        <p class="t5">sendit is for them. <span class="quiet">The people already in your life — and a quiet way to find out if it's mutual.</span></p>
+      </div>
+      <div class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="believe">
+    <div class="inner">
+      <h2>What we hold ourselves to.</h2>
+      <div class="cards">
+        <div class="card"><p class="n">one</p><h3>Less time in the app.</h3><p>No feed to refresh, nothing to browse while you wait. If sendit works, you open it, add someone, and put your phone away.</p></div>
+        <div class="card"><p class="n">two</p><h3>Nobody is ever told.</h3><p>Adding someone sends them nothing. Not a ping, not a badge, not a hint. That promise is the product — we don't bend it to grow.</p></div>
+        <div class="card"><p class="n">three</p><h3>Real people only.</h3><p>Every account is someone's own phone number. No profiles to fake, no strangers to sort through — just people you've actually met.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-work" id="work" data-scene>
+    <div class="stage">
+      <div class="work">
+        <h2>Work with us.</h2>
+        <div class="work-body">
+          <p>We're small, and we'd like to stay that way: a few people building one thing carefully. If you'd rather help people log off than keep them hooked, we'd like to hear from you.</p>
+          <div class="roles"><span>iOS · Swift</span><span>Backend · Postgres</span><span>Design</span><span>Campus leads</span><span>Something we haven't thought of</span></div>
+          <a class="write" href="contact.html">Write to us</a>
+          <p class="small">No forms. Tell us who you are and what you'd do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-dark>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="mark" href="index.html" aria-label="sendit home">sendit<i></i></a>
+      <p class="tag">Not a dating app. A quiet way to find out if it's mutual. <span class="note">nobody knows until you both know.</span></p>
+      <a class="foot-get" data-app-store href="index.html#top">Get the app
+        <svg width="17" height="12" viewBox="0 0 19 13" aria-hidden="true"><path d="M1 6.5h16M12 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div>
+      <h4>SENDIT</h4>
+      <ul><li><a href="index.html">How it works</a></li><li><a data-app-store href="index.html#top">Download for iPhone</a></li></ul>
+    </div>
+    <div>
+      <h4>COMPANY</h4>
+      <ul><li><a href="about.html">Who we are</a></li><li><a href="about.html#work">Work with us</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </div>
+    <div>
+      <h4>LEGAL</h4>
+      <ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="contact.html#safety">Safety &amp; reporting</a></li></ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 sendit. Nobody is ever told they were added.</span>
+    <span class="pills"><span>iPhone</span><span>18+</span></span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+  const w = document.querySelector('.write');
+  if (SITE.email) { w.href = 'mailto:' + SITE.email + '?subject=Working%20with%20sendit'; }
+</script>
+</body>
+</html>

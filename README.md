@@ -1,18 +1,30 @@
 # sendit website
 
-The showcase site for [sendit](https://github.com/jatindangi1206/sendit), the iPhone app. No sign-in: it shows what the app does and links to the App Store. Hosted on GitHub Pages.
+The marketing site for [sendit](https://github.com/jatindangi1206/sendit), the iPhone app. No sign-in: it tells the story and links to the App Store. Plain HTML, CSS and a little JS, hosted on GitHub Pages.
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page, ported from the "Landing page — desktop" frame in the Claude Design project |
-| `walkthrough.html` | The 33-second animated walkthrough, embedded in the landing page |
-| `walkthrough.js` | `animations-v3.jsx` + `tweaks-panel.jsx` + `walkthrough.jsx` from the design, compiled with esbuild |
+| `index.html` | Home: the scroll story (NOT A DATING APP → the party → the library → Wait. → it's mutual) |
+| `about.html` | Who we are, ending in Work with us (`about.html#work`) |
+| `privacy.html`, `terms.html` | Privacy Policy and Terms of Service — drafts; have a lawyer review before launch |
+| `contact.html` | Contact, safety reporting, grievance officer |
+| `site.css` | Shared: colours, top bar, footer, scroll-scene machinery, document pages |
+| `site.js` | Shared: **site settings**, and the scroll script |
 
-**At launch:** set `APP_STORE_URL` near the bottom of `index.html`. Until then the "Get" buttons scroll to the closing section.
+## Before launch
 
-**Preview locally:** `python3 -m http.server 4173`, then open http://localhost:4173.
+Fill in `SITE` at the top of `site.js`: the App Store link, the contact email, who operates sendit, and the city for jurisdiction. Until then, pages show `[contact email]`-style placeholders and the "Get the app" buttons point home.
 
-**Rebuild the walkthrough** after a design change: concatenate the three `.jsx` files and run
-`npx esbuild all.jsx --loader:.jsx=jsx --minify --target=es2019 --outfile=walkthrough.js`.
+## How the scroll animation works
 
-**Custom domain later:** add a `CNAME` file containing the domain, point the domain's DNS at GitHub Pages, and turn on "Enforce HTTPS" in the repo's Pages settings.
+Each `[data-scene]` section is tall, with a sticky, screen-high `.stage` inside. `site.js` writes the section's scroll progress into `--p` (−1 → 0 while it scrolls into view, 0 → 1 while pinned). The CSS turns that into motion: an element sets `--a: clamp(0, (var(--p) - .2) / .3, 1)` to get its own 0 → 1 between 20% and 50% of the scene, then uses `var(--a)` for opacity and transforms. With "reduce motion" turned on, scenes become ordinary sections in their finished state.
+
+## Preview locally
+
+```bash
+python3 -m http.server 4173
+```
+
+## Custom domain later
+
+Add a `CNAME` file containing the domain, point the domain's DNS at GitHub Pages, and turn on "Enforce HTTPS" in the repo's Pages settings.
