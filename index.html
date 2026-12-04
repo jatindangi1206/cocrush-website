@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sendit — not a dating app</title>
-<meta name="description" content="Not a dating app. For the person you already noticed. Add their number or Instagram — they're never told, unless they add you too. iPhone, 18+.">
-<meta property="og:title" content="sendit — not a dating app">
+<title>sendit | not a dating app</title>
+<meta name="description" content="Not a dating app. For the person you already noticed. Add their number or Instagram. They're never told, unless they add you too. iPhone, 18+.">
+<meta property="og:title" content="sendit | not a dating app">
 <meta property="og:description" content="For the person you already noticed. Nobody knows until you both know.">
 <meta name="theme-color" content="#FBF9F5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,11 +35,11 @@
   .art { position: relative; width: 100%; }
   .art svg { width: 100%; height: auto; display: block; overflow: visible; }
 
-  /* 1 — NOT A DATING APP zooms away, straight into the story */
+  /* 1: NOT A DATING APP zooms away, straight into the story */
   .s-hero { height: 150vh; }
   .s-hero .not { --a: clamp(0, var(--p) / .75, 1); }
 
-  /* 2 — the story, as a comic: party, library, the button. Bubbles pop in at their own --at. */
+  /* 2: the story, as a comic: party, library, the button. Bubbles pop in at their own --at. */
   .s-story { height: 660vh; }
   .panel { position: absolute; inset: 0; display: grid; place-items: center; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 30px)); }
   .panel.party   { --v: clamp(0, min((var(--p) + 1.15) / .3, (.34 - var(--p)) / .04), 1); }
@@ -55,7 +55,7 @@
   .thumb { transform-box: fill-box; transform-origin: 50% 100%; animation: hover 2.2s ease-in-out infinite; }
   @keyframes hover { 0%,100% { transform: translateY(0) rotate(-2deg) } 50% { transform: translateY(-10px) rotate(2deg) } }
 
-  /* 4 — wait */
+  /* 4: wait */
   .s-wait { height: 190vh; background: var(--ink); color: var(--paper); }
   .s-wait .stage { background: var(--ink); }
   .wait { --a: clamp(0, var(--p) / .35, 1); margin: 0; font-size: clamp(110px, 24vw, 340px); font-weight: 800; letter-spacing: -.06em; line-height: .9;
@@ -65,7 +65,7 @@
   .wait-sub .wm { display: inline-flex; align-items: flex-start; gap: .07em; color: var(--paper); font-size: 1.35em; font-weight: 800; letter-spacing: -.05em; vertical-align: -.08em; }
   .wait-sub .wm i { width: .2em; height: .2em; border-radius: 50%; background: var(--green); margin-top: .58em; }
 
-  /* 5 — the app */
+  /* 5: the app */
   .s-app { height: 400vh; }
   .lines { position: relative; min-height: 9.5em; }
   .line { position: absolute; inset: 0 auto auto 0; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 20px)); }

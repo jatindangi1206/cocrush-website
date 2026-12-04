@@ -6,7 +6,7 @@ The marketing site for [sendit](https://github.com/jatindangi1206/sendit), the i
 |---|---|
 | `index.html` | Home: the scroll story (NOT A DATING APP → the party → the library → Wait. → it's mutual) |
 | `about.html` | Who we are, ending in Work with us (`about.html#work`) |
-| `privacy.html`, `terms.html` | Privacy Policy and Terms of Service — drafts; have a lawyer review before launch |
+| `privacy.html`, `terms.html` | Privacy Policy and Terms of Service: drafts; have a lawyer review before launch |
 | `contact.html` | Contact, safety reporting, grievance officer |
 | `site.css` | Shared: colours, top bar, footer, scroll-scene machinery, document pages |
 | `site.js` | Shared: **site settings**, and the scroll script |

@@ -3,7 +3,7 @@
 // ── Fill these in before the site goes live. Every page reads them from here. ──
 const SITE = {
   appStore: '',  // App Store Connect → your app → App Information → "View on App Store"
-  email: '',     // e.g. hello@yourdomain.com — used for contact, privacy requests and grievances
+  email: '',     // e.g. hello@yourdomain.com, used for contact, privacy requests and grievances
   operator: '',  // who runs sendit: your full legal name, or the company's registered name
   city: '',      // the city whose courts handle disputes, e.g. Delhi
 };
