@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sendit — walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#EFEBE3;overflow:hidden}#root{width:100vw;height:100vh}
+/* ponytail: the design runtime hard-codes an editor's dark letterbox and a playback bar
+   (with an "Export video" button that only works inside Claude Design). Hide both from CSS
+   rather than fork walkthrough.js. */
+#root > div{background:#EFEBE3!important}
+#root > div > div[style*="rgba(20, 20, 20"]{display:none!important}</style>
+<!-- The 33-second walkthrough from the Claude Design project ("Sendit Walkthrough.dc.html").
+     walkthrough.js is animations-v3.jsx + tweaks-panel.jsx + walkthrough.jsx compiled with esbuild;
+     rebuild it from those files if the design changes. -->
+<script>
+window.OM_SCENES = '[{"name":"Opening","dur":3.5,"desc":"Phone rises in beside the headline"},{"name":"Welcome","dur":3.5,"desc":"Tap Send me a code"},{"name":"Verify","dur":4.5,"desc":"Code fills in, zoom on boxes, tap Verify"},{"name":"Add","dur":7.5,"desc":"Type their number, pick a label, opt in to showing it, add quietly"},{"name":"Waiting","dur":4.5,"desc":"Home list, everyone waiting, nobody told"},{"name":"Mutual","dur":6,"desc":"Pill flips to mutual, tap in, the reveal"},{"name":"Close","dur":3.5,"desc":"Logo and tagline"}]';
+window.OM_PLAYBACK = '{"mode":"loop"}';
+window.TWEAK_DEFAULTS = { motionEditor: false, showTaps: true };
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="walkthrough.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(window.SenditWalkthrough));</script>
+</body>
+</html>

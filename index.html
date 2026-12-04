@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sendit — Nobody knows until you both know.</title>
+<meta name="description" content="Add the number or Instagram of someone you've been sitting on. They are never told. If they add you too, it's mutual. 18+.">
+<meta property="og:title" content="sendit — Nobody knows until you both know.">
+<meta property="og:description" content="Mutual disclosure, not a dating app. They are never told unless they add you too.">
+<meta name="theme-color" content="#FBF9F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<!-- Ported from "Landing page — desktop" in the Sendit Claude Design project (Sendit-standalone.dc.html). -->
+<style>
+  :root { --ink:#1A1A18; --paper:#FBF9F5; --body:#4A4842; --muted:#6B6862; --dim:#D8D3C6; --green:#2E7D4F; --greenSoft:#9BC7AC; --line:2.5px solid var(--ink); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); }
+  a:hover { color: #A72B14; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding-inline: 56px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 800; letter-spacing: -.8px; text-decoration: none; }
+  .logo i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-top: 11px; }
+  .cta { text-decoration: none; border: var(--line); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 19px 34px; font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 11px; }
+  .cta:hover { background: #000; color: var(--paper); }
+  .marker { font-family: Caveat, cursive; color: var(--green); margin: 0; }
+  section { border-top: var(--line); }
+
+  header { border-bottom: var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 26px; }
+  nav { display: flex; align-items: center; gap: 38px; font-size: 15px; font-weight: 600; }
+  nav a { text-decoration: none; }
+  .age { font-size: 13px; font-weight: 700; color: var(--muted); border: 2px solid var(--dim); border-radius: 999px; padding: 5px 11px; }
+  .get { font-size: 15px; font-weight: 700; text-underline-offset: 4px; }
+
+  .hero { border-top: 0; }
+  .hero .wrap { display: grid; grid-template-columns: 1.02fr .98fr; gap: 40px; align-items: center; padding-block: 64px 58px; }
+  .eyebrow { margin: 0 0 20px; font-size: 13px; font-weight: 800; letter-spacing: 1.4px; color: var(--green); }
+  h1 { margin: 0; font-size: clamp(48px, 6vw, 82px); line-height: .95; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+  .lede { margin: 26px 0 0; font-size: 20px; line-height: 1.5; font-weight: 500; color: var(--body); max-width: 470px; text-wrap: pretty; }
+  .hero-actions { display: flex; align-items: center; gap: 26px; margin: 34px 0 0; flex-wrap: wrap; }
+  .hero-actions .marker { font-size: 26px; line-height: 1.25; transform: rotate(-2deg); }
+  .fine { margin: 32px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); max-width: 430px; }
+  .art { display: flex; justify-content: center; }
+  .art svg { max-width: 100%; height: auto; animation: sdPop .7s ease-out both; }
+  @keyframes sdPop { 0% { transform: scale(.88) rotate(-4deg); opacity: 0 } 60% { transform: scale(1.03) rotate(1deg) } 100% { transform: scale(1) rotate(0); opacity: 1 } }
+
+  .demo { background: #EFEBE3; }
+  .demo .wrap { padding-block: 62px; }
+  .frame { aspect-ratio: 16 / 9; border: var(--line); border-radius: 22px; overflow: hidden; background: #EFEBE3; }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin: 0 0 42px; }
+  h2 { margin: 0; font-size: clamp(32px, 3.4vw, 44px); font-weight: 800; letter-spacing: -1.6px; }
+  .section-head p { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); max-width: 330px; }
+  .how .wrap { padding-block: 62px 58px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .step { border: var(--line); border-radius: 22px; background: #fff; padding: 30px 30px 34px; }
+  .step .n { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 1.2px; color: var(--muted); }
+  .step .pic { height: 150px; display: flex; align-items: center; justify-content: center; margin: 16px 0 6px; }
+  .step h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.7px; }
+  .step p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+
+  .promise { background: var(--ink); color: var(--paper); }
+  .promise .wrap { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 44px; align-items: start; padding-block: 54px; }
+  .promise h2 { font-size: 34px; line-height: 1.15; letter-spacing: -1.2px; }
+  .promise .marker { margin-top: 14px; font-size: 24px; color: var(--greenSoft); transform: rotate(-1.4deg); }
+  .promise .col { display: flex; flex-direction: column; gap: 20px; }
+  .promise b { display: block; font-size: 16px; font-weight: 800; }
+  .promise .col p { margin: 5px 0 0; font-size: 14.5px; line-height: 1.55; color: rgba(251,249,245,.68); }
+
+  .closer .wrap { padding-block: 64px; display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .closer h2 { max-width: 640px; }
+
+  footer { border-top: var(--line); }
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-block: 34px; }
+  footer .logo { font-size: 19px; }
+  footer .logo i { width: 7px; height: 7px; margin-top: 9px; }
+  footer nav { gap: 30px; font-size: 14px; }
+  footer small { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .wrap { padding-inline: 22px; }
+    nav .hide-sm { display: none; }
+    nav { gap: 18px; }
+    .hero .wrap { grid-template-columns: 1fr; padding-block: 44px 40px; }
+    .lede { font-size: 18px; }
+    .steps { grid-template-columns: 1fr; }
+    .promise .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .demo .wrap, .how .wrap, .closer .wrap { padding-block: 44px; }
+    .frame { border-radius: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .art svg { animation: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="sendit home">sendit<i></i></a>
+    <nav>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#privacy">Privacy</a>
+      <span class="age">18+</span>
+      <a class="get" data-app-store href="#get">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">MUTUAL DISCLOSURE · NOT A DATING APP</p>
+        <h1>Nobody knows<br>until you<br>both know.</h1>
+        <p class="lede">You type their number and a private label only you can see. They are never told. If they type your number too, both phones reveal it in the same second. If they don't, nothing ever happens.</p>
+        <div class="hero-actions">
+          <a class="cta" data-app-store href="#get">Get sendit
+            <svg width="19" height="13" viewBox="0 0 19 13" aria-hidden="true"><path d="M1 6.5h16M12 1.5l5 5-5 5" fill="none" stroke="#FBF9F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="marker">no feed, no swiping,<br>no one-sided reveals</p>
+        </div>
+        <p class="fine">Adding someone sends them nothing — no alert, no badge, no hint. We match on keyed fingerprints, not the numbers themselves, and store no photos, no profiles, no interests.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg width="560" height="420" viewBox="0 0 560 420">
+          <ellipse cx="176" cy="212" rx="122" ry="96" fill="#2E7D4F" transform="rotate(-10 176 212)"/>
+          <ellipse cx="388" cy="228" rx="118" ry="92" fill="#F3BEB6" transform="rotate(9 388 228)"/>
+          <rect x="58" y="120" width="196" height="140" rx="12" fill="#FBF9F5" stroke="#1A1A18" stroke-width="5" transform="rotate(-7 156 190)"/>
+          <path d="M68 132 L156 200 L244 132" fill="none" stroke="#1A1A18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-7 156 190)"/>
+          <rect x="306" y="136" width="196" height="140" rx="12" fill="#FBF9F5" stroke="#1A1A18" stroke-width="5" transform="rotate(8 404 206)"/>
+          <path d="M316 148 L404 216 L492 148" fill="none" stroke="#1A1A18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 404 206)"/>
+          <rect x="238" y="238" width="86" height="70" rx="14" fill="#F1E7D3" stroke="#1A1A18" stroke-width="5" transform="rotate(-3 281 273)"/>
+          <path d="M256 240 v-18 a25 25 0 0 1 50 0 v18" fill="none" stroke="#1A1A18" stroke-width="5" stroke-linecap="round" transform="rotate(-3 281 273)"/>
+          <circle cx="281" cy="268" r="8" fill="#1A1A18" transform="rotate(-3 281 273)"/>
+          <path d="M281 275 v13" stroke="#1A1A18" stroke-width="4.6" stroke-linecap="round" transform="rotate(-3 281 273)"/>
+          <path d="M30 86 v20 M20 96 h20" stroke="#1A1A18" stroke-width="4.6" stroke-linecap="round"/>
+          <path d="M524 96 v16 M516 104 h16" stroke="#1A1A18" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M282 62 v18 M273 71 h18" stroke="#1A1A18" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M120 342 c26 14 74 20 112 8" fill="none" stroke="#1A1A18" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
+          <path d="M330 350 c26 12 70 14 104 2" fill="none" stroke="#1A1A18" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" aria-label="Thirty-second walkthrough">
+    <div class="wrap">
+      <div class="frame">
+        <iframe src="walkthrough.html" title="sendit walkthrough: add someone quietly, wait, and it turns mutual" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three steps. Then patience.</h2>
+        <p>There is no fourth step. There is nothing to browse while you wait.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="n">STEP ONE</p>
+          <div class="pic" aria-hidden="true">
+            <svg width="200" height="140" viewBox="0 0 200 140">
+              <ellipse cx="112" cy="76" rx="60" ry="44" fill="#F1E7D3" transform="rotate(-8 112 76)"/>
+              <rect x="34" y="26" width="94" height="90" rx="9" fill="#FBF9F5" stroke="#1A1A18" stroke-width="3.8" transform="rotate(-5 81 71)"/>
+              <path d="M50 50 h62 M50 68 h62 M50 86 h34" stroke="#D8D3C6" stroke-width="4" stroke-linecap="round" transform="rotate(-5 81 71)"/>
+              <path d="M140 100 L170 66 a7 7 0 0 1 10 10 L150 110 l-14 4 z" fill="#2E7D4F" stroke="#1A1A18" stroke-width="3.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Type their number</h3>
+          <p>Or their Instagram handle. Plus a private label so you remember who it is. The label is yours — they never see it unless you both match and you choose to show it.</p>
+        </div>
+        <div class="step">
+          <p class="n">STEP TWO</p>
+          <div class="pic" aria-hidden="true">
+            <svg width="200" height="140" viewBox="0 0 200 140">
+              <ellipse cx="106" cy="78" rx="58" ry="44" fill="#2E7D4F" transform="rotate(9 106 78)"/>
+              <rect x="56" y="60" width="92" height="70" rx="14" fill="#FBF9F5" stroke="#1A1A18" stroke-width="3.8" transform="rotate(-4 102 95)"/>
+              <path d="M76 62 v-16 a26 26 0 0 1 52 0 v16" fill="none" stroke="#1A1A18" stroke-width="3.8" stroke-linecap="round" transform="rotate(-4 102 95)"/>
+              <circle cx="102" cy="90" r="7.5" fill="#1A1A18" transform="rotate(-4 102 95)"/>
+              <path d="M102 97 v13" stroke="#1A1A18" stroke-width="3.6" stroke-linecap="round" transform="rotate(-4 102 95)"/>
+              <path d="M28 34 v14 M21 41 h14" stroke="#1A1A18" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M172 40 v12 M166 46 h12" stroke="#1A1A18" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Nothing happens</h3>
+          <p>This is the important part. They get no notification, no hint, no "someone added you". Your side stays sealed for as long as it takes.</p>
+        </div>
+        <div class="step">
+          <p class="n">STEP THREE</p>
+          <div class="pic" aria-hidden="true">
+            <svg width="200" height="140" viewBox="0 0 200 140">
+              <ellipse cx="104" cy="80" rx="62" ry="44" fill="#D33A1E" transform="rotate(-7 104 80)"/>
+              <rect x="24" y="40" width="76" height="62" rx="8" fill="#FBF9F5" stroke="#1A1A18" stroke-width="3.6" transform="rotate(-9 62 71)"/>
+              <path d="M38 58 h46 M38 72 h46 M38 86 h24" stroke="#D8D3C6" stroke-width="3.4" stroke-linecap="round" transform="rotate(-9 62 71)"/>
+              <rect x="98" y="44" width="76" height="62" rx="8" fill="#FBF9F5" stroke="#1A1A18" stroke-width="3.6" transform="rotate(8 136 75)"/>
+              <path d="M112 62 h46 M112 76 h46 M112 90 h24" stroke="#D8D3C6" stroke-width="3.4" stroke-linecap="round" transform="rotate(8 136 75)"/>
+              <path d="M100 36 c-6-8-19-5-19 5 0 8 12 14 19 20 7-6 19-12 19-20 0-10-13-13-19-5z" fill="#D33A1E" stroke="#1A1A18" stroke-width="3.4" stroke-linejoin="round"/>
+              <path d="M176 34 v12 M170 40 h12" stroke="#1A1A18" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Or it's mutual</h3>
+          <p>They typed your number independently. Both phones reveal it at the same second, so neither of you went first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise" id="privacy">
+    <div class="wrap">
+      <div>
+        <h2>The promise, written&nbsp;down.</h2>
+        <p class="marker">this is the whole product</p>
+      </div>
+      <div class="col">
+        <div><b>We never tell them.</b><p>No alerts, no badges, no "you have an admirer" emails. Ever.</p></div>
+        <div><b>No one-sided reveals.</b><p>A match needs both numbers. There is no "someone is close" nudge.</p></div>
+      </div>
+      <div class="col">
+        <div><b>Numbers, not people.</b><p>Matching runs on keyed fingerprints, not the numbers themselves. No photos, no profiles, no feed to appear in.</p></div>
+        <div><b>Delete means delete.</b><p>One tap wipes your number, list and labels. Nobody is notified about that either.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closer" id="get">
+    <div class="wrap">
+      <h2>Someone you've been sitting on? Add them quietly.</h2>
+      <a class="cta" data-app-store href="#get">Get sendit on the App Store
+        <svg width="19" height="13" viewBox="0 0 19 13" aria-hidden="true"><path d="M1 6.5h16M12 1.5l5 5-5 5" fill="none" stroke="#FBF9F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="sendit home">sendit<i></i></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <small>18+ · iPhone only · Nobody is ever told they were added · © 2026</small>
+  </div>
+</footer>
+
+<script>
+  // The one thing to change at launch: paste the App Store link here
+  // (App Store Connect → your app → App Information → "View on App Store").
+  // Until then every "Get" button scrolls to the closing section.
+  const APP_STORE_URL = '';
+  if (APP_STORE_URL) document.querySelectorAll('[data-app-store]').forEach(a => { a.href = APP_STORE_URL; });
+</script>
+</body>
+</html>
