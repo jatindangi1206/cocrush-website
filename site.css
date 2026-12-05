@@ -17,8 +17,14 @@ a { color: var(--ink); }
 .bar nav { display: flex; align-items: center; gap: 26px; font-size: 14.5px; font-weight: 600; }
 .bar nav a { text-decoration: none; }
 .bar nav a.here { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-.logo { display: inline-flex; align-items: center; gap: 7px; font-size: 21px; font-weight: 800; letter-spacing: -.8px; text-decoration: none; }
-.logo i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-top: 10px; }
+.logo { display: inline-flex; align-items: baseline; font-size: 23px; font-weight: 800; letter-spacing: -.054em; line-height: 1; text-decoration: none; }
+/* The 2b wordmark: "co" outlined in the background colour, tucked over green "crush", then a red heart. */
+.logo span, .foot .mark span { position: relative; z-index: 1; -webkit-text-stroke: .05em var(--paper); paint-order: stroke fill; }
+.logo b, .foot .mark b { margin-left: -.1em; color: var(--green); font-weight: inherit; }
+.logo i, .foot .mark i { width: .31em; height: .28em; margin-left: .06em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 24 22'%3E%3Cpath d='M10 17C4 12 0 9 0 5C0 2 2 0 5 0C7 0 9 1 10 3C11 1 13 0 15 0C18 0 20 2 20 5C20 9 16 12 10 17Z' fill='%23D33A1E' stroke='%231A1A18' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.bar.dark .logo span { -webkit-text-stroke-color: var(--ink); }
+.bar.dark .logo b { color: var(--greenSoft); }
+.bar.dark .logo i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 24 22'%3E%3Cpath d='M10 17C4 12 0 9 0 5C0 2 2 0 5 0C7 0 9 1 10 3C11 1 13 0 15 0C18 0 20 2 20 5C20 9 16 12 10 17Z' fill='%23D33A1E' stroke='%23FBF9F5' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .get { font-size: 14.5px; font-weight: 700; text-decoration: none; border: 2.5px solid var(--ink); border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
 .get:hover { background: var(--ink); color: var(--paper); }
 .bar.dark { background: rgba(26,26,24,.84); color: var(--paper); }
@@ -32,8 +38,10 @@ a { color: var(--ink); }
 .foot a { color: var(--paper); text-decoration: none; }
 .foot a:hover { color: var(--greenSoft); }
 .foot-top { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
-.foot .mark { display: inline-flex; align-items: flex-start; gap: .06em; font-size: clamp(56px, 7vw, 92px); font-weight: 800; letter-spacing: -.055em; line-height: .9; }
-.foot .mark i { width: .14em; height: .14em; border-radius: 50%; background: var(--green); margin-top: .58em; }
+.foot .mark { display: inline-flex; align-items: baseline; font-size: clamp(56px, 7vw, 92px); font-weight: 800; letter-spacing: -.054em; line-height: .9; }
+.foot .mark span { -webkit-text-stroke-color: var(--ink); }
+.foot .mark b { color: var(--greenSoft); }
+.foot .mark i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 24 22'%3E%3Cpath d='M10 17C4 12 0 9 0 5C0 2 2 0 5 0C7 0 9 1 10 3C11 1 13 0 15 0C18 0 20 2 20 5C20 9 16 12 10 17Z' fill='%23D33A1E' stroke='%23FBF9F5' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .foot .tag { margin: 18px 0 0; font-size: 16px; line-height: 1.5; color: rgba(251,249,245,.66); max-width: 30ch; }
 .foot .tag .note { color: var(--greenSoft); font-size: 1.35em; }
 .foot h4 { margin: 6px 0 16px; font-size: 12px; font-weight: 800; letter-spacing: 1.3px; color: rgba(251,249,245,.5); }

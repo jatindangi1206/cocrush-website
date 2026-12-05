@@ -63,8 +63,10 @@
           opacity: var(--a); transform: scale(calc(.8 + var(--a) * .2)); }
   .wait-sub { --a: clamp(0, (var(--p) - .45) / .2, 1); position: absolute; bottom: 14vh; margin: 0; font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; color: rgba(251,249,245,.72); }
   .wait-sub .rather { color: #E8553A; font-weight: 800; }
-  .wait-sub .wm { display: inline-flex; align-items: flex-start; gap: .07em; color: var(--paper); font-size: 1.35em; font-weight: 800; letter-spacing: -.05em; vertical-align: -.08em; }
-  .wait-sub .wm i { width: .2em; height: .2em; border-radius: 50%; background: var(--green); margin-top: .58em; }
+  .wait-sub .wm { display: inline-flex; align-items: baseline; color: var(--paper); font-size: 1.35em; font-weight: 800; letter-spacing: -.054em; }
+  .wait-sub .wm span { position: relative; z-index: 1; -webkit-text-stroke: .05em var(--ink); paint-order: stroke fill; }
+  .wait-sub .wm b { margin-left: -.1em; color: var(--greenSoft); font-weight: inherit; }
+  .wait-sub .wm i { width: .31em; height: .28em; margin-left: .06em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 24 22'%3E%3Cpath d='M10 17C4 12 0 9 0 5C0 2 2 0 5 0C7 0 9 1 10 3C11 1 13 0 15 0C18 0 20 2 20 5C20 9 16 12 10 17Z' fill='%23D33A1E' stroke='%23FBF9F5' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 
   /* 5: the app */
   .s-app { height: 400vh; }
@@ -121,7 +123,7 @@
 <body>
 
 <header class="bar">
-  <a class="logo" href="index.html" aria-label="cocrush home">cocrush<i></i></a>
+  <a class="logo" href="index.html" aria-label="cocrush home"><span>co</span><b>crush</b><i></i></a>
   <nav>
     <a class="wide" href="about.html">Who we are</a>
     <a class="wide" href="contact.html">Contact</a>
@@ -262,7 +264,7 @@
   <section class="s-wait" data-scene data-dark>
     <div class="stage">
       <p class="wait">Wait.</p>
-      <p class="wait-sub fade">Don't send it. <span class="rather">rather</span> <span class="wm">cocrush<i></i></span></p>
+      <p class="wait-sub fade">Don't send it. <span class="rather">rather</span> <span class="wm"><span>co</span><b>crush</b><i></i></span></p>
     </div>
   </section>
 
@@ -296,7 +298,7 @@
 <footer class="foot" data-dark>
   <div class="foot-top">
     <div class="foot-brand">
-      <a class="mark" href="index.html" aria-label="cocrush home">cocrush<i></i></a>
+      <a class="mark" href="index.html" aria-label="cocrush home"><span>co</span><b>crush</b><i></i></a>
       <p class="tag">Not a dating app. A quiet way to find out if it's mutual. <span class="note">nobody knows until you both know.</span></p>
       <a class="foot-get" data-app-store href="index.html#top">Get the app
         <svg width="17" height="12" viewBox="0 0 19 13" aria-hidden="true"><path d="M1 6.5h16M12 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
