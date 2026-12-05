@@ -4,8 +4,8 @@
 const SITE = {
   appStore: '',  // App Store Connect → your app → App Information → "View on App Store"
   email: 'cocrush.online@gmail.com', // used for contact, privacy requests and grievances
-  operator: '',  // who runs cocrush: your full legal name, or the company's registered name
-  city: '',      // the city whose courts handle disputes, e.g. Delhi
+  operator: 'Jatin Dangi', // who runs cocrush: your full legal name, or the company's registered name
+  city: 'Delhi', // the city whose courts handle disputes, e.g. Delhi
 };
 
 for (const a of document.querySelectorAll('[data-app-store]')) if (SITE.appStore) a.href = SITE.appStore;
