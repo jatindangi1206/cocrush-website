@@ -1,6 +1,6 @@
-# sendit website
+# cocrush website
 
-The marketing site for [sendit](https://github.com/jatindangi1206/sendit), the iPhone app. No sign-in: it tells the story and links to the App Store. Plain HTML, CSS and a little JS, hosted on GitHub Pages.
+The marketing site for [cocrush](https://github.com/jatindangi1206/cocrush), the iPhone app. No sign-in: it tells the story and links to the App Store. Plain HTML, CSS and a little JS, hosted on GitHub Pages.
 
 | File | What it is |
 |---|---|
@@ -13,7 +13,7 @@ The marketing site for [sendit](https://github.com/jatindangi1206/sendit), the i
 
 ## Before launch
 
-Fill in `SITE` at the top of `site.js`: the App Store link, the contact email, who operates sendit, and the city for jurisdiction. Until then, pages show `[contact email]`-style placeholders and the "Get the app" buttons point home.
+Fill in `SITE` at the top of `site.js`: the App Store link, the contact email, who operates cocrush, and the city for jurisdiction. Until then, pages show `[contact email]`-style placeholders and the "Get the app" buttons point home.
 
 ## How the scroll animation works
 

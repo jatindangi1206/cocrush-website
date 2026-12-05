@@ -4,7 +4,7 @@
 const SITE = {
   appStore: '',  // App Store Connect → your app → App Information → "View on App Store"
   email: '',     // e.g. hello@yourdomain.com, used for contact, privacy requests and grievances
-  operator: '',  // who runs sendit: your full legal name, or the company's registered name
+  operator: '',  // who runs cocrush: your full legal name, or the company's registered name
   city: '',      // the city whose courts handle disputes, e.g. Delhi
 };
 
