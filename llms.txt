@@ -2,7 +2,7 @@
 
 > Cocrush is an iPhone app for finding out if a crush is mutual. It is not a dating app: there are no profiles to browse and no strangers. You privately add someone you already know by their phone number or Instagram handle. They are never told who added them. If they add you too, you both find out it's mutual.
 
-- Platform: iPhone (iOS 17 or later). Free.
+- Platform: iPhone (iOS 17 or later). Free on the App Store: https://apps.apple.com/in/app/cocrush/id6843382461
 - Who it's for: people 18 and over with an Indian (+91) phone number.
 - Sign-in: phone number, with a one-time code sent on WhatsApp.
 - Privacy: nobody is told who added them; optional "Show my label" lets you show a short label (never your name or number); labels can be reported and turned off.

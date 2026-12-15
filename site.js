@@ -2,7 +2,7 @@
 
 // ── Fill these in before the site goes live. Every page reads them from here. ──
 const SITE = {
-  appStore: '',  // App Store Connect → your app → App Information → "View on App Store"
+  appStore: 'https://apps.apple.com/in/app/cocrush/id6843382461',  // App Store Connect → your app → App Information → "View on App Store"
   email: 'cocrush.online@gmail.com', // used for contact, privacy requests and grievances
   operator: 'Jatin Dangi', // who runs cocrush: your full legal name, or the company's registered name
   city: 'Delhi', // the city whose courts handle disputes, e.g. Delhi
